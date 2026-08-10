@@ -1,0 +1,31 @@
+{
+  "schema": "glaciereq.proof-receipt.v1",
+  "repository": "GlacierEQ/lockheed-martin-mission-assurance-gateway",
+  "source_sha": "cbcd0ea675e0950a466fef527f9ab81f122ec10943976fc96cbb0881921cbf37",
+  "proof_id": "elite-lockheed-martin-mission-assurance-gateway-1786356670",
+  "environment": {
+    "python": "/Users/kcbflux/.local/bin/python3.11",
+    "PYTHONPATH": "/Users/kcbflux/GlacierEQ_Swarm/job-app/repos/lockheed-martin-mission-assurance-gateway:/Users/kcbflux/GlacierEQ_Swarm/job-app/repos/lockheed-martin-mission-assurance-gateway/src",
+    "entry": "unittest"
+  },
+  "tests": [
+    "/Users/kcbflux/.local/bin/python3.11 -m unittest discover -s tests -v (x2)"
+  ],
+  "adversarial_tests": [
+    "tests/test_adversarial.py"
+  ],
+  "runtime": {
+    "operate": "scripts/operate.py (x2)",
+    "dual_run_ok": true,
+    "proof_dual_run_ok": true
+  },
+  "result": "PASS",
+  "limitations": [
+    "not production deployed",
+    "reference implementation only"
+  ],
+  "timestamp": "2026-08-10T10:11Z",
+  "artifact_hashes": {
+    "operability_receipt": "beb27bc0afa1ab9df0d3b33a38501e7ba8a7b000d0523a7f9e6f1eca0e128ac8"
+  }
+}

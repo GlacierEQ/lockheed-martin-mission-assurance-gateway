@@ -1,0 +1,12 @@
+{
+  "schema": "glaciereq.repo-capabilities.v1",
+  "repository": "GlacierEQ/lockheed-martin-mission-assurance-gateway",
+  "capabilities": [
+    {
+      "id": "mission-assurance-gateway",
+      "name": "Mission Assurance Gateway",
+      "status": "SCAFFOLD",
+      "module": "src/mission_assurance_gateway.py"
+    }
+  ]
+}
