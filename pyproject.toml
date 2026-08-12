@@ -1,10 +1,17 @@
+[build-system]
+requires=["setuptools"]
+build-backend="setuptools.build_meta"
 [project]
-name = "lockheed-martin-mission-assurance-gateway"
-version = "0.0.1"
-description = "Scaffold: Mission Assurance Gateway (independent Lockheed Martin lens)"
-requires-python = ">=3.11"
-dependencies = []
-
+name="lockheed-martin-mission-assurance-gateway"
+version="1.0.0"
+description="Deterministic pre-side-effect assurance over evidence, policy, metrics, and idempotency"
+requires-python=">=3.11"
+dependencies=[]
+[project.scripts]
+mission-assure="mission_assurance_gateway:cli"
+[tool.setuptools]
+py-modules=["mission_assurance_gateway"]
+package-dir={""="src"}
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+testpaths=["tests"]
+pythonpath=["src"]

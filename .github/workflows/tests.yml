@@ -8,8 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
+      - run: python -m pip install --no-build-isolation .
       - run: python -m pytest -q
       - run: python scripts/operate.py
+      - name: installed CLI smoke
+        run: |
+          printf '%s' '{"subject_id":"ci","payload":{"action":"read","idempotency_key":"ci-1","evidence":[{"id":"e","source":"u","digest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","observed_at":1,"public":true}],"policy":{"allowed_actions":["read"],"required_evidence_ids":["e"],"max_evidence_age_s":9999999999,"metric_bounds":{"health":{"min":0.9}}},"metrics":{"health":0.99}},"budget":8}' | mission-assure > /tmp/a.json
+          python -c 'import json; d=json.load(open("/tmp/a.json")); assert d["decision"] == "ALLOW"; assert d["result"]["execute"] is True'

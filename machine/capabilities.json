@@ -1,12 +1,1 @@
-{
-  "schema": "glaciereq.repo-capabilities.v1",
-  "repository": "GlacierEQ/lockheed-martin-mission-assurance-gateway",
-  "capabilities": [
-    {
-      "id": "mission-assurance-gateway",
-      "name": "Mission Assurance Gateway",
-      "status": "SCAFFOLD",
-      "module": "src/mission_assurance_gateway.py"
-    }
-  ]
-}
+{"schema":"glaciereq.repo-capabilities.v2","repository":"GlacierEQ/lockheed-martin-mission-assurance-gateway","status":"FUNCTIONAL","capabilities":[{"id":"evidence","name":"Public evidence integrity and freshness binding","status":"IMPLEMENTED"},{"id":"policy","name":"Action and evidence policy enforcement","status":"IMPLEMENTED"},{"id":"circuit-breaker","name":"Finite metric-bound circuit breaking","status":"IMPLEMENTED"},{"id":"idempotency","name":"Duplicate side-effect idempotency refusal","status":"IMPLEMENTED"},{"id":"receipt","name":"Deterministic reservation receipt","status":"IMPLEMENTED"},{"id":"cli","name":"Installed mission-assure JSON CLI","status":"IMPLEMENTED"}]}
